@@ -1,34 +1,25 @@
 name: Android APK Olustur
-
-on:
-  push:
-    branches: [ "ana", "main" ]
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-    - name: Kodlari Indir
-      uses: actions/checkout@v4
-
-    - name: Java 17 Kur
-      uses: actions/setup-java@v4
-      with:
-        java-version: '17'
-        distribution: 'temurin'
-
-    - name: Android Ortamini Hazirla
-      uses: android-actions/setup-android@v3
-
-    - name: APK Derle
-      run: |
-        gradle wrapper --gradle-version 8.2
-        ./gradlew assembleDebug
-
-    - name: APK Dosyasini Yukle
-      uses: actions/upload-artifact@v4
-      with:
-        name: CanliOyunCeviri-APK
-        path: app/build/outputs/apk/debug/app-debug.apk
+​on:
+push:
+branches: [ "ana", "main" ]
+workflow_dispatch:
+​jobs:
+build:
+runs-on: ubuntu-latest
+​steps:
+- name: Kodlari Indir
+uses: actions/checkout@v4
+​- name: Java 17 Kur
+uses: actions/setup-java@v4
+with:
+java-version: '17'
+distribution: 'temurin'
+​- name: APK Derle
+run: |
+gradle wrapper --gradle-version 8.2
+./gradlew assembleDebug
+​- name: APK Dosyasini Yukle
+uses: actions/upload-artifact@v4
+with:
+name: CanliOyunCeviri-APK
+path: app/build/outputs/apk/debug/app-debug.apk
